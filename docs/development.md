@@ -48,8 +48,8 @@ these immutable releases:
 
 | Profile | Dataset | Revision | Licence |
 | --- | --- | --- | --- |
-| `hebrew` | NuBerea/macula-hebrew-syntax | `3945513586ab53b57eb92f9fbc8fe07c1583205e` | CC BY 4.0 |
-| `greek` | NuBerea/macula-sblgnt-syntax | `3e909b18f02745cc3da44e32162bec6d24a7fe86` | CC BY 4.0 |
+| `hebrew` | NuBerea/macula-hebrew-syntax | `6be9f283814c8daf789b6ea6f310f267476d49ca` | CC BY 4.0 |
+| `greek` | NuBerea/macula-sblgnt-syntax | `c90c93bb2da65777561a63e8427e31c5609c575e` | CC BY 4.0 |
 
 ```sh
 npm ci

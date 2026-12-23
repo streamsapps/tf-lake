@@ -1,8 +1,8 @@
 {
   "profile": "greek",
   "dataset": "macula-sblgnt-syntax",
-  "version": "3e909b18f02745cc3da44e32162bec6d24a7fe86",
-  "sha256": "ccf789f1a00c97cd7f76fadfed9318069c75d5d55f6835ded14d2c33e3397916",
+  "version": "c90c93bb2da65777561a63e8427e31c5609c575e",
+  "sha256": "acb7cb67dd06c1fe9deade532566b92fb8aa1e58b5fb7c2b50bb862f835bc216",
   "relation": "treebank.macula_sblgnt",
   "slotType": "word",
   "licence": "CC-BY-4.0",
@@ -41,6 +41,7 @@
       "book_id",
       "chapter",
       "verse",
+      "paragraph",
       "token_id",
       "ref",
       "token_in_verse",
@@ -64,10 +65,26 @@
       "voice",
       "mood",
       "degree",
-      "rule"
+      "rule",
+      "after",
+      "domain",
+      "english",
+      "formal_tag",
+      "lang",
+      "ln",
+      "mandarin",
+      "morph_id",
+      "node_id",
+      "note",
+      "notes",
+      "status",
+      "tei_prefix",
+      "tei_suffix",
+      "unicode"
     ],
     "book": [
-      "book_id"
+      "book_id",
+      "book_title"
     ],
     "chapter": [
       "book_id",
@@ -78,9 +95,14 @@
       "chapter",
       "verse"
     ],
+    "paragraph": [
+      "book_id",
+      "paragraph"
+    ],
     "sentence": [
       "sentence_id",
-      "sentence_index"
+      "sentence_index",
+      "ref"
     ],
     "wg": [
       "book_id",
@@ -92,7 +114,10 @@
       "rule",
       "clauseType",
       "type",
-      "junction"
+      "junction",
+      "articular",
+      "node_id",
+      "predication"
     ]
   },
   "expect": {
@@ -135,6 +160,10 @@
         "chapter",
         "verse"
       ],
+      "paragraph": [
+        "book_id",
+        "paragraph"
+      ],
       "chapter": [
         "book_id",
         "chapter"
@@ -145,23 +174,39 @@
     },
     "edges": {
       "wg_wg": {
-        "from": "wg",
-        "to": "wg",
+        "pairs": [
+          [
+            "wg",
+            "wg"
+          ]
+        ],
         "kind": "link"
       },
       "subjref": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       },
       "frame": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "text"
       },
       "referent": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       }
     },
@@ -169,6 +214,7 @@
       "$slot",
       "book",
       "chapter",
+      "paragraph",
       "sentence",
       "verse",
       "wg"

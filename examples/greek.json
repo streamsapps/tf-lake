@@ -1,6 +1,6 @@
 {
   "corpus": "greek",
-  "version": "3e909b18f02745cc3da44e32162bec6d24a7fe86",
+  "version": "c90c93bb2da65777561a63e8427e31c5609c575e",
   "pattern": {
     "nodes": [
       { "id": "p", "type": "wg", "where": { "field": "class", "op": "eq", "value": "pp" } },

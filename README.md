@@ -9,7 +9,7 @@ TypeScript, a native Rust binary or any MCP client.
 - **Text-Fabric templates.** Indentation, relations, feature conditions and quantifiers, as Text-Fabric
   defines them, or the same pattern as JSON. See the [compatibility table](docs/text-fabric-compatibility.md).
 - **Verified against Context-Fabric.** All 83 conformance cases, on the Macula Hebrew and Greek corpora,
-  return exactly the tuples Context-Fabric 0.6.0 returns, 806,011 in all, from JSON and from template text.
+  return exactly the tuples Context-Fabric 0.6.0 returns, 823,321 in all, from JSON and from template text.
 - **Two engines, one contract.** A TypeScript engine and a native Rust engine take the same input and
   give identical results.
 - **Lakehouse storage.** One table per corpus in a DuckLake catalog, local or in S3. Every search is

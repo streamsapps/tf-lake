@@ -29,7 +29,7 @@ async function discover(c: DuckDBConnection, corpus: Corpus, snapshot: string, k
     const kind = edge.kind;
     if (kind !== 'text' && kind !== 'link' && kind !== 'integer') throw unavailable(`Unknown edge kind ${kind}`);
     if (columns.get(name) !== edgeTypes[kind]) throw unavailable(`${relation}: incompatible edge ${name}`);
-    edges[name] = { kind, pairs: [[endpoint(edge.from), endpoint(edge.to)]] };
+    edges[name] = { kind, pairs: edge.pairs.map(([from, to]) => [endpoint(from!), endpoint(to!)] as [string, string]) };
   }
 
   // Scan only the node type on startup. Never expose arbitrary additional lake columns.

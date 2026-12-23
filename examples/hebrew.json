@@ -1,6 +1,6 @@
 {
   "corpus": "hebrew",
-  "version": "3945513586ab53b57eb92f9fbc8fe07c1583205e",
+  "version": "6be9f283814c8daf789b6ea6f310f267476d49ca",
   "pattern": {
     "nodes": [
       { "id": "c", "type": "wg", "where": { "field": "class", "op": "eq", "value": "cl" } },
