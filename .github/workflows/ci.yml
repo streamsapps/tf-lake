@@ -76,8 +76,8 @@ jobs:
           python - <<'PY'
           from huggingface_hub import hf_hub_download
           for name, revision in [
-              ("macula-hebrew-syntax", "6be9f283814c8daf789b6ea6f310f267476d49ca"),
-              ("macula-sblgnt-syntax", "c90c93bb2da65777561a63e8427e31c5609c575e"),
+              ("macula-hebrew", "6be9f283814c8daf789b6ea6f310f267476d49ca"),
+              ("macula-greek", "c90c93bb2da65777561a63e8427e31c5609c575e"),
           ]:
               hf_hub_download(f"NuBerea/{name}", "tf-projection/parquet/corpus.parquet",
                               repo_type="dataset", revision=revision, token=True)
