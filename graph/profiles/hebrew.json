@@ -1,6 +1,6 @@
 {
   "profile": "hebrew",
-  "dataset": "macula-hebrew-syntax",
+  "dataset": "macula-hebrew",
   "version": "6be9f283814c8daf789b6ea6f310f267476d49ca",
   "sha256": "393c32ec928a8b0789ba45e3f5e4b1b08e5ae40bc9938306a14d0975da6b365e",
   "relation": "treebank.macula_hebrew",

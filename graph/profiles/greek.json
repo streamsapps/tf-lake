@@ -1,6 +1,6 @@
 {
   "profile": "greek",
-  "dataset": "macula-sblgnt-syntax",
+  "dataset": "macula-greek",
   "version": "c90c93bb2da65777561a63e8427e31c5609c575e",
   "sha256": "acb7cb67dd06c1fe9deade532566b92fb8aa1e58b5fb7c2b50bb862f835bc216",
   "relation": "treebank.macula_sblgnt",
