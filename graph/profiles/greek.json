@@ -1,8 +1,8 @@
 {
   "profile": "greek",
   "dataset": "macula-sblgnt-syntax",
-  "version": "3e909b18f02745cc3da44e32162bec6d24a7fe86",
-  "sha256": "ccf789f1a00c97cd7f76fadfed9318069c75d5d55f6835ded14d2c33e3397916",
+  "version": "c90c93bb2da65777561a63e8427e31c5609c575e",
+  "sha256": "acb7cb67dd06c1fe9deade532566b92fb8aa1e58b5fb7c2b50bb862f835bc216",
   "relation": "treebank.macula_sblgnt",
   "slotType": "word",
   "licence": "CC-BY-4.0",

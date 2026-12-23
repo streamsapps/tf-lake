@@ -1,8 +1,8 @@
 {
   "profile": "hebrew",
   "dataset": "macula-hebrew-syntax",
-  "version": "3945513586ab53b57eb92f9fbc8fe07c1583205e",
-  "sha256": "9ba4e824f56c434d22e6511ce2cfba68a33881b52bb64ac748e58183dfd847a6",
+  "version": "6be9f283814c8daf789b6ea6f310f267476d49ca",
+  "sha256": "393c32ec928a8b0789ba45e3f5e4b1b08e5ae40bc9938306a14d0975da6b365e",
   "relation": "treebank.macula_hebrew",
   "slotType": "morpheme",
   "licence": "CC-BY-4.0",
