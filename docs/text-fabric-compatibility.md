@@ -44,7 +44,7 @@ on both DuckLake engines, twice each: with the JSON pattern, and with the templa
 the engines' [template front end](#template-front-end). It compares the complete sorted multiset of node
 tuples. Variable order is atom order; duplicates are kept. Latest result: **all cases identical on both
 engines, as JSON and as templates**, across 83 cases (66 SBLGNT, 17 Macula Hebrew), 2 to 94,755 tuples
-per case, 806,011 tuples in all.
+per case, 823,321 tuples in all.
 
 ### Feature conditions
 

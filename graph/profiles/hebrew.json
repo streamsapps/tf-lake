@@ -80,7 +80,8 @@
       "vocative"
     ],
     "book": [
-      "book_id"
+      "book_id",
+      "book_title"
     ],
     "chapter": [
       "book_id",

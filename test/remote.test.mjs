@@ -64,7 +64,7 @@ test('the remote runner times workloads and checks conformance counts through an
       [['discovery-burst', 2], ['he-lemma', 2], ['gr-verses', 2]]);
     assert.equal(metrics.measurements[0].first.requestMs.length, 3);
     assert.deepEqual(metrics.conformance.map(r => [r.id, r.count, r.status]), [
-      ['gr-three-level', 2613, 'match'], ['he-subj-number', 6206, 'match'], ['gr-subjref', 14841, 'mismatch'],
+      ['gr-three-level', 2613, 'match'], ['he-subj-number', 6206, 'match'], ['gr-subjref', 20372, 'mismatch'],
     ]);
     assert.deepEqual(metrics.failures, ['gr-subjref: mismatch']);
     assert.equal(metrics.snapshotAtEnd, metrics.snapshot);

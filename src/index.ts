@@ -72,7 +72,7 @@ export interface StructuralSearch {
 async function openRust(executable: string, dataDir: string, nonCommercial: boolean) {
   const { Client } = await import('@modelcontextprotocol/client');
   const { StdioClientTransport, getDefaultEnvironment } = await import('@modelcontextprotocol/client/stdio');
-  const client = new Client({ name: 'tf-lake', version: '0.1.0' });
+  const client = new Client({ name: 'tf-lake', version: '0.1.1' });
   try {
     await client.connect(new StdioClientTransport({
       command: resolve(executable), args: ['--stdio', ...(nonCommercial ? ['--noncommercial'] : [])],

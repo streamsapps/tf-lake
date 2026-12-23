@@ -150,7 +150,7 @@ test('shared DuckLake pins discovery, pages and evidence and never closes the ho
     const engine = await openStructuralSearch({ connect });
     assert.deepEqual((await engine.describe()).corpora.map(x => x.corpus), ['hebrew', 'greek']);
     const hebrew = await engine.describe({ corpus: 'hebrew' });
-    assert.deepEqual(Object.keys(hebrew.fields.compound).sort(), ['__tf_node', '__tf_slot_count', 'book_id', 'role', 'sentence_id']);
+    assert.deepEqual(Object.keys(hebrew.fields.compound).sort(), ['__tf_node', '__tf_slot_count', 'book_id', 'lemma', 'role', 'sentence_id', 'token_class']);
     assert.equal((await engine.search({ corpus: 'hebrew', version: hebrew.version,
       pattern: { nodes: [{ id: 'c', type: 'compound' }, { id: 'm', type: 'morpheme' }],
         relations: [{ from: 'c', op: 'contains', to: 'm' }] },

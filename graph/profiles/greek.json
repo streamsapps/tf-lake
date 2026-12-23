@@ -41,6 +41,7 @@
       "book_id",
       "chapter",
       "verse",
+      "paragraph",
       "token_id",
       "ref",
       "token_in_verse",
@@ -82,7 +83,8 @@
       "unicode"
     ],
     "book": [
-      "book_id"
+      "book_id",
+      "book_title"
     ],
     "chapter": [
       "book_id",
@@ -92,6 +94,10 @@
       "book_id",
       "chapter",
       "verse"
+    ],
+    "paragraph": [
+      "book_id",
+      "paragraph"
     ],
     "sentence": [
       "sentence_id",
@@ -154,6 +160,10 @@
         "chapter",
         "verse"
       ],
+      "paragraph": [
+        "book_id",
+        "paragraph"
+      ],
       "chapter": [
         "book_id",
         "chapter"
@@ -204,6 +214,7 @@
       "$slot",
       "book",
       "chapter",
+      "paragraph",
       "sentence",
       "verse",
       "wg"
