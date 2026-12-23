@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "tf-lake": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/server.js"]
+    },
+    "tf-lake-rust": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/rust/target/release/tf-lake",
+      "args": ["--stdio"]
+    }
+  }
+}

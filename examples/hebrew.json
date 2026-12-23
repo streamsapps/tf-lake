@@ -1,0 +1,26 @@
+{
+  "corpus": "hebrew",
+  "version": "3945513586ab53b57eb92f9fbc8fe07c1583205e",
+  "pattern": {
+    "nodes": [
+      { "id": "c", "type": "wg", "where": { "field": "class", "op": "eq", "value": "cl" } },
+      { "id": "v", "type": "morpheme", "where": { "all": [
+        { "field": "pos", "op": "eq", "value": "verb" },
+        { "field": "role", "op": "eq", "value": "v" },
+        { "field": "lemma", "op": "eq", "value": "יָרָה" }
+      ] } },
+      { "id": "pp", "type": "wg", "where": { "field": "class", "op": "eq", "value": "pp" } },
+      { "id": "m", "type": "morpheme", "where": { "all": [
+        { "field": "pos", "op": "eq", "value": "preposition" },
+        { "field": "lemma", "op": "eq", "value": "מִן" }
+      ] } }
+    ],
+    "relations": [
+      { "from": "c", "op": "contains", "to": "v" },
+      { "from": "c", "op": "parent_of", "to": "pp" },
+      { "from": "pp", "op": "contains", "to": "m" }
+    ]
+  },
+  "return": { "mode": "bindings", "unit": "c", "include_text": true },
+  "limit": 50
+}

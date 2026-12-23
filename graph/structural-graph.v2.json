@@ -1,0 +1,27 @@
+{
+  "contract": "nuberea.structural-graph/2",
+  "core": {
+    "__tf_node": "BIGINT",
+    "__tf_otype": "VARCHAR",
+    "__tf_slots": "BIGINT[]",
+    "__tf_slot_count": "BIGINT",
+    "__tf_first_slot": "BIGINT",
+    "__tf_last_slot": "BIGINT"
+  },
+  "edgeTypes": {
+    "link": "BIGINT[]",
+    "text": "STRUCT(\"target\" BIGINT, \"value\" VARCHAR)[]",
+    "integer": "STRUCT(\"target\" BIGINT, \"value\" BIGINT)[]"
+  },
+  "featureTypes": ["VARCHAR", "BIGINT"],
+  "index": {
+    "slot": "BIGINT",
+    "section": "BIGINT",
+    "ref": "VARCHAR",
+    "text_node": "BIGINT",
+    "text_first": "BIGINT",
+    "text_last": "BIGINT",
+    "text": "VARCHAR"
+  },
+  "sectionColumns": ["s1", "s2", "s3"]
+}

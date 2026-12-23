@@ -1,0 +1,68 @@
+{
+  "name": "@streamsapps/tf-lake",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/streamsapps/tf-lake.git"
+  },
+  "type": "module",
+  "description": "Read-only structural searches over pinned NuBerea DuckLake graphs",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.*",
+    "dist/contract.*",
+    "dist/compiler.*",
+    "dist/engine.*",
+    "dist/shared.*",
+    "dist/template.*",
+    "graph/structural-graph.v2.json",
+    "graph/profiles/hebrew.json",
+    "graph/profiles/greek.json",
+    "dist/tools.*",
+    "examples/*.json"
+  ],
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test:ci": "NUBEREA_TEST_RUST=1 node --test test/ci.test.mjs",
+    "start": "node dist/server.js",
+    "search": "node dist/cli.js",
+    "bench": "npm run build && node bench/run.mjs",
+    "bench:cf": "npm run build && node bench/compare.mjs",
+    "bench:mcp": "node bench/remote.mjs",
+    "rust:build": "npm run build && node rust/cargo.mjs build --release --locked",
+    "rust:test": "npm run rust:build && NUBEREA_TEST_RUST=1 node --test test/search.test.mjs rust/parity.test.mjs",
+    "bench:rust": "npm run rust:build && node bench/compare.mjs --rust",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "conformance": "npm run rust:build && node bench/conformance.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@duckdb/node-api": "2.0.1-r.2 || 2.0.0-r.1"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "2.0.1-r.2",
+    "@types/node": "26.6.6",
+    "typescript": "7.1.0-beta"
+  }
+}

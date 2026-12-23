@@ -1,0 +1,19 @@
+[package]
+name = "tf-lake"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+duckdb-neo = { version = "=0.20001.0", default-features = false, features = ["buildtime-pregenerated"] }
+jsonschema = { version = "0.46", default-features = false }
+libc = "0.2"
+memory-stats = "1"
+rmcp = { version = "=3.16.0", default-features = false, features = ["server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }

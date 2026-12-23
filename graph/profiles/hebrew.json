@@ -1,0 +1,190 @@
+{
+  "profile": "hebrew",
+  "dataset": "macula-hebrew-syntax",
+  "version": "3945513586ab53b57eb92f9fbc8fe07c1583205e",
+  "sha256": "9ba4e824f56c434d22e6511ce2cfba68a33881b52bb64ac748e58183dfd847a6",
+  "relation": "treebank.macula_hebrew",
+  "slotType": "morpheme",
+  "licence": "CC-BY-4.0",
+  "commercial": true,
+  "attribution": "Macula Hebrew Linguistic Corpus, Clear Bible, Inc. © 2022-2024 Biblica, Inc. CC BY 4.0. https://github.com/Clear-Bible/macula-hebrew",
+  "otext": {
+    "sectionTypes": [
+      "book",
+      "chapter",
+      "verse"
+    ],
+    "sectionFeatures": [
+      "book_id",
+      "chapter",
+      "verse"
+    ],
+    "format": "text-orig-full",
+    "template": "{text}{after}",
+    "source": "NuBerea Macula projection: slots carry text and after"
+  },
+  "parent": "wg_wg",
+  "keys": {
+    "wg": [
+      "book_id",
+      "sentence_id"
+    ],
+    "$slot": [
+      "book_id",
+      "chapter",
+      "verse",
+      "sentence_id"
+    ]
+  },
+  "fields": {
+    "$slot": [
+      "book_id",
+      "chapter",
+      "verse",
+      "token_id",
+      "ref",
+      "token_in_verse",
+      "role",
+      "token_class",
+      "type",
+      "gloss",
+      "text",
+      "lemma",
+      "normalized",
+      "strong",
+      "morph",
+      "person",
+      "number",
+      "gender",
+      "sentence_id",
+      "stem",
+      "lang",
+      "pos",
+      "state"
+    ],
+    "book": [
+      "book_id"
+    ],
+    "chapter": [
+      "book_id",
+      "chapter"
+    ],
+    "verse": [
+      "book_id",
+      "chapter",
+      "verse"
+    ],
+    "sentence": [
+      "sentence_id",
+      "sentence_index"
+    ],
+    "compound": [
+      "book_id",
+      "compound_id",
+      "role",
+      "sentence_id"
+    ],
+    "wg": [
+      "book_id",
+      "role",
+      "sentence_id",
+      "wg_id",
+      "wg_index",
+      "class",
+      "rule",
+      "clauseType",
+      "head"
+    ],
+    "word": [
+      "ref"
+    ]
+  },
+  "expect": {
+    "columns": {
+      "book_id": "VARCHAR",
+      "chapter": "BIGINT",
+      "verse": "BIGINT",
+      "sentence_id": "VARCHAR",
+      "token_id": "VARCHAR",
+      "wg_id": "VARCHAR",
+      "ref": "VARCHAR",
+      "text": "VARCHAR",
+      "lemma": "VARCHAR",
+      "token_class": "VARCHAR",
+      "class": "VARCHAR",
+      "role": "VARCHAR",
+      "rule": "VARCHAR",
+      "pos": "VARCHAR",
+      "after": "VARCHAR"
+    },
+    "requiredValues": {
+      "$slot": [
+        "book_id",
+        "chapter",
+        "verse",
+        "sentence_id",
+        "token_id",
+        "ref",
+        "lemma"
+      ],
+      "wg": [
+        "book_id",
+        "sentence_id",
+        "wg_id"
+      ],
+      "sentence": [
+        "sentence_id"
+      ],
+      "verse": [
+        "book_id",
+        "chapter",
+        "verse"
+      ],
+      "chapter": [
+        "book_id",
+        "chapter"
+      ],
+      "book": [
+        "book_id"
+      ],
+      "word": [
+        "ref"
+      ]
+    },
+    "edges": {
+      "wg_wg": {
+        "from": "wg",
+        "to": "wg",
+        "kind": "link"
+      },
+      "subjref": {
+        "from": "$slot",
+        "to": "$slot",
+        "kind": "link"
+      },
+      "frame": {
+        "from": "$slot",
+        "to": "$slot",
+        "kind": "text"
+      },
+      "participantref": {
+        "from": "$slot",
+        "to": "$slot",
+        "kind": "link"
+      }
+    },
+    "types": [
+      "$slot",
+      "book",
+      "chapter",
+      "sentence",
+      "verse",
+      "wg",
+      "word"
+    ]
+  },
+  "layout": {
+    "partition": "book_id",
+    "sort": "sentence_id ASC NULLS LAST, CASE __tf_otype WHEN 'sentence' THEN 0 WHEN 'wg' THEN 1 WHEN 'word' THEN 2 WHEN 'morpheme' THEN 2 ELSE 3 END ASC, __tf_node ASC"
+  }
+}

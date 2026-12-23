@@ -1,0 +1,156 @@
+name: Structural search
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Run the gated Macula integration suites and performance comparisons on main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node rust/cargo.mjs fmt --check
+      - run: node rust/cargo.mjs clippy --release --locked -- -D warnings
+      - run: npm run rust:build
+      - run: npm run test:ci
+      - name: Pack and test the installable archive
+        run: |
+          mkdir package-out
+          npm pack --ignore-scripts --pack-destination package-out
+          npm publish ./package-out/*.tgz --dry-run --ignore-scripts --registry=https://npm.pkg.github.com --access restricted --tag latest
+          cd package-out
+          sha256sum *.tgz > SHA256SUMS
+          mkdir "$RUNNER_TEMP/consumer"
+          npm install --prefix "$RUNNER_TEMP/consumer" --ignore-scripts --no-audit --no-fund ./*.tgz
+          cd "$RUNNER_TEMP/consumer"
+          node -e "const s = require('@streamsapps/tf-lake'); require('node:assert/strict').equal(s.getStructuralSearchToolsList().length, 2)"
+          # The entry point loads the engines lazily, so import every shipped module to catch a missing file.
+          node --input-type=module -e "import { readdirSync } from 'node:fs'; const dir = new URL('node_modules/@streamsapps/tf-lake/dist/', 'file://' + process.cwd() + '/'); for (const f of readdirSync(dir).filter(f => f.endsWith('.js'))) await import(new URL(f, dir));"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: package-out/
+          if-no-files-found: error
+
+  benchmark:
+    if: github.event_name == 'workflow_dispatch' && inputs.benchmark && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: npm ci
+      - run: pip install -r bench/requirements-cf.txt huggingface-hub
+      - name: Fetch the pinned gated projections
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "::error::Configure HF_TOKEN with approved access to both Macula datasets"; exit 1; }
+          python - <<'PY'
+          from huggingface_hub import hf_hub_download
+          for name, revision in [
+              ("macula-hebrew-syntax", "3945513586ab53b57eb92f9fbc8fe07c1583205e"),
+              ("macula-sblgnt-syntax", "3e909b18f02745cc3da44e32162bec6d24a7fe86"),
+          ]:
+              hf_hub_download(f"NuBerea/{name}", "tf-projection/parquet/corpus.parquet",
+                              repo_type="dataset", revision=revision, token=True)
+          PY
+      - run: npm run setup
+      - run: npm test
+      - run: npm run rust:test
+      - run: npm run bench
+      - run: npm run bench:rust
+        env:
+          CF_PYTHON: python
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-reports
+          path: |
+            bench-results/*/report.html
+            bench-results/*/metrics.json
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: tf-lake-stable
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@streamsapps'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: package-out
+      - name: Require a stable, increasing version from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$GITHUB_REF_NAME" = "v$version"
+          latest=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [[ -n "$latest" ]]; then
+            test "$latest" != "$GITHUB_REF_NAME"
+            test "$(printf '%s\n' "$latest" "$GITHUB_REF_NAME" | sort -V | tail -1)" = "$GITHUB_REF_NAME"
+          fi
+          cd package-out
+          sha256sum --check SHA256SUMS
+          test -f "streamsapps-tf-lake-$version.tgz"
+      - name: Publish the tested tarball to private GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          npm publish ./package-out/*.tgz --ignore-scripts --registry=https://npm.pkg.github.com --access restricted --tag latest
+          for wait in 1 3 6 10; do
+            if [[ "$(npm view @streamsapps/tf-lake@latest version --prefer-online)" == "${GITHUB_REF_NAME#v}" ]]; then
+              exit 0
+            fi
+            sleep "$wait"
+          done
+          echo "::error::Published version was not resolved by the latest tag"
+          exit 1
+      - name: Create GitHub release with npm archive and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --latest --generate-notes package-out/*.tgz package-out/SHA256SUMS

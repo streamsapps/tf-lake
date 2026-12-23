@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+bench-results/
+.venv-cf/
+__pycache__/
+.rust-tools/
+rust/target/
+*.tgz

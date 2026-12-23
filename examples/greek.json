@@ -1,0 +1,12 @@
+{
+  "corpus": "greek",
+  "version": "3e909b18f02745cc3da44e32162bec6d24a7fe86",
+  "pattern": {
+    "nodes": [
+      { "id": "p", "type": "wg", "where": { "field": "class", "op": "eq", "value": "pp" } },
+      { "id": "w", "type": "word", "where": { "field": "lemma", "op": "eq", "value": "ἐν" } }
+    ],
+    "relations": [{ "from": "p", "op": "contains", "to": "w" }]
+  },
+  "return": { "mode": "count", "unit": "p", "measure": "verses", "of": "w" }
+}
