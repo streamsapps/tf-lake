@@ -125,7 +125,7 @@ export async function inferProfile(c, o, file, excluded) {
   }
   for (const [name, e] of Object.entries(o.expect?.edges ?? {})) {
     check(edges[name]?.kind === e.kind, `${o.profile}: expected ${e.kind} edge ${name}`);
-    check(JSON.stringify(edges[name].pairs) === JSON.stringify([[type(e.from), type(e.to)]]),
+    check(JSON.stringify(edges[name].pairs) === JSON.stringify(e.pairs.map(([from, to]) => [type(from), type(to)]).sort()),
       `${o.profile}: ${name} links ${JSON.stringify(edges[name].pairs)}`);
   }
   const parent = o.parent ?? null;

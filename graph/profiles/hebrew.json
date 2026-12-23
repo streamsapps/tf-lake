@@ -60,7 +60,24 @@
       "stem",
       "lang",
       "pos",
-      "state"
+      "state",
+      "after",
+      "compound_id",
+      "coredomain",
+      "english",
+      "greek",
+      "greekstrong",
+      "lexdomain",
+      "mandarin",
+      "morph_id",
+      "node_id",
+      "oshb_strongs",
+      "sdbh",
+      "sensenumber",
+      "stronglemma",
+      "strongnumberx",
+      "transliteration",
+      "vocative"
     ],
     "book": [
       "book_id"
@@ -76,13 +93,32 @@
     ],
     "sentence": [
       "sentence_id",
-      "sentence_index"
+      "sentence_index",
+      "edited"
     ],
     "compound": [
       "book_id",
       "compound_id",
       "role",
-      "sentence_id"
+      "sentence_id",
+      "contextualdomain",
+      "coredomain",
+      "english",
+      "gloss",
+      "greek",
+      "greekstrong",
+      "lemma",
+      "lexdomain",
+      "mandarin",
+      "morph_id",
+      "node_id",
+      "normalized",
+      "oshb_strongs",
+      "sdbh",
+      "sensenumber",
+      "strongnumberx",
+      "token_class",
+      "vocative"
     ],
     "wg": [
       "book_id",
@@ -93,7 +129,8 @@
       "class",
       "rule",
       "clauseType",
-      "head"
+      "head",
+      "articular"
     ],
     "word": [
       "ref"
@@ -153,23 +190,43 @@
     },
     "edges": {
       "wg_wg": {
-        "from": "wg",
-        "to": "wg",
+        "pairs": [
+          [
+            "wg",
+            "wg"
+          ]
+        ],
         "kind": "link"
       },
       "subjref": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       },
       "frame": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "text"
       },
       "participantref": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "compound",
+            "$slot"
+          ],
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       }
     },
@@ -177,6 +234,7 @@
       "$slot",
       "book",
       "chapter",
+      "compound",
       "sentence",
       "verse",
       "wg",

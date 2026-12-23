@@ -64,7 +64,22 @@
       "voice",
       "mood",
       "degree",
-      "rule"
+      "rule",
+      "after",
+      "domain",
+      "english",
+      "formal_tag",
+      "lang",
+      "ln",
+      "mandarin",
+      "morph_id",
+      "node_id",
+      "note",
+      "notes",
+      "status",
+      "tei_prefix",
+      "tei_suffix",
+      "unicode"
     ],
     "book": [
       "book_id"
@@ -80,7 +95,8 @@
     ],
     "sentence": [
       "sentence_id",
-      "sentence_index"
+      "sentence_index",
+      "ref"
     ],
     "wg": [
       "book_id",
@@ -92,7 +108,10 @@
       "rule",
       "clauseType",
       "type",
-      "junction"
+      "junction",
+      "articular",
+      "node_id",
+      "predication"
     ]
   },
   "expect": {
@@ -145,23 +164,39 @@
     },
     "edges": {
       "wg_wg": {
-        "from": "wg",
-        "to": "wg",
+        "pairs": [
+          [
+            "wg",
+            "wg"
+          ]
+        ],
         "kind": "link"
       },
       "subjref": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       },
       "frame": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "text"
       },
       "referent": {
-        "from": "$slot",
-        "to": "$slot",
+        "pairs": [
+          [
+            "$slot",
+            "$slot"
+          ]
+        ],
         "kind": "link"
       }
     },
